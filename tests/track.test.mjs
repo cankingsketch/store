@@ -182,30 +182,26 @@ console.log('\n[6c] 打開商品（kind = view）、商品名去空白合併');
   ok('「速寫課1」「速寫課 1」合成一行 2 次', sk.length === 1 && sk[0].n === 2, d.byLabel);
 }
 
-console.log('\n[6d] 小遊戲（kind = game）只記每天每國玩完幾次，一局寫一列');
+console.log('\n[6d] 小遊戲（kind = game）2026-12-19 起不寫 D1，舊資料後台照樣讀得到');
 {
   const e7 = { STATS: makeD1() };
   const g = (label, country) => hit(e7, { channel: 'catvomit', kind: 'game', label, url: '/catvomit/', page: '/catvomit/' },
     country ? { 'CF-IPCountry': country } : undefined);
-  await g('開始', 'TW'); await g('開始', 'TW'); // 舊版快取送的「開始」不算
-  await g('完成・S', 'TW'); await g('完成・A', 'TW'); await g('完成・D', 'HK'); await g('完成・B');
   await hit(e7, { channel: '賣貨便', kind: 'shop', label: '下雨天杯墊', url: 'https://myship.7-11.com.tw/a', page: '/goods' });
+  const r = await g('完成・S', 'TW'); await g('開始', 'TW');
+  ok('遊戲紀錄照樣回 204', r.status === 204, r.status);
   const raw = e7.STATS._raw;
-  ok('clicks 不再存遊戲紀錄', raw.prepare("SELECT COUNT(*) n FROM clicks WHERE kind = 'game'").get().n === 0);
-  const rows = raw.prepare('SELECT * FROM game_plays ORDER BY country').all();
-  ok('每國一列（不明、HK、TW）', rows.length === 3, rows);
-  const tw = rows.find(r => r.country === 'TW');
-  ok('TW 玩完 2 次（開始不算）', tw && tw.n === 2, rows);
+  ok('clicks 沒有遊戲紀錄', raw.prepare("SELECT COUNT(*) n FROM clicks WHERE kind = 'game'").get().n === 0);
+  ok('game_plays 沒被建', !raw.prepare("SELECT name FROM sqlite_master WHERE name = 'game_plays'").get());
+  const d0 = await (await ask(e7, '?days=7')).json();
+  ok('沒有 game_plays 時統計照樣讀得出來', d0.total === 1 && Array.isArray(d0.byGame) && d0.byGame.length === 0, d0);
+  const { createGameTable } = await import('../functions/api/track.js');
+  await createGameTable(e7.STATS);
+  const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  raw.prepare("INSERT INTO game_plays VALUES (?, 'catvomit', 'TW', 5), (?, 'catvomit', 'HK', 2)").run(today, today);
   const d = await (await ask(e7, '?days=7')).json();
-  ok('外連總數不算 game（1）', d.total === 1, d.total);
-  ok('通路裡沒有遊戲', !d.byChannel.some(c => c.channel === 'catvomit'), d.byChannel);
-  const tot = d.byGame.filter(r => r.game === 'catvomit').reduce((s, r) => s + r.n, 0);
-  ok('後台人次合計 4', tot === 4, d.byGame);
-  ok('國家排行第一是 TW', d.byGame[0].country === 'TW', d.byGame);
-  const e8 = { STATS: makeD1() };
-  await hit(e8, { channel: '蝦皮', url: 'https://shopee.tw/a' });
-  const d8 = await (await ask(e8, '?days=7')).json();
-  ok('還沒人玩過遊戲時統計照樣讀得出來', d8.total === 1 && Array.isArray(d8.byGame) && d8.byGame.length === 0, d8);
+  const tot = d.byGame.filter(x => x.game === 'catvomit').reduce((s, x) => s + x.n, 0);
+  ok('以前記的人次後台還看得到（7）', tot === 7, d.byGame);
 }
 
 console.log('\n[7] 天數參數');
