@@ -1,5 +1,5 @@
 // T 恤資料（周邊頁的 T 恤列、T 恤頁共用）。要在 shared.js 之後載入。
-// 價格／尺寸：2026-10-01 賣貨便，四款都是預購 880、S～2XL；沒有蝦皮，另有海外預購表單。
+// 價格／尺寸：2026-10-01 賣貨便，四款都是預購 880、S～2XL；沒有蝦皮；海外購買（選尺寸、補貨中）在 overseas.js。
 // 尺寸表：四款同一種白胚（United Athle 5.6oz），他要統一用不想加班T那張尺寸表圖（04_orig.jpg），不用另外做文字版。
 (function () {
   var IMG = '';
@@ -34,8 +34,7 @@
       cut2: a + (t.card === 'back' ? '-thumb.webp' : '-thumb-back.webp'),
       img: imgs[0], more: imgs.slice(1), photoFirst: 1, photoLabel: '實穿',
       sizeHtml: sizeHtml,
-      view3d: { module: 'tshirt3d.js', art: a + '-front.webp', uv: a + '-back.webp', hint: '點一下翻到背面' },
-      links: [{ label: '海外預購', href: FORM }] };
+      view3d: { module: 'tshirt3d.js', art: a + '-front.webp', uv: a + '-back.webp', hint: '點一下翻到背面' } };
   });
   window.CK_TEE_INFO = { TPAGE: TPAGE, FORM: FORM, SIZE_IMG: SIZE_IMG };
 })();

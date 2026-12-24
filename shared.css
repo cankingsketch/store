@@ -411,8 +411,13 @@ img { max-width:100%; }
 /* ---------- 海外購買（2026-12-24，overseas.js）：商品的按鈕、選地區的視窗、畫面下方的購物車列 ---------- */
 .pl-desc { display:block; margin-top:3px; color:var(--ink); font-size:13px; }
 button.ov-btn { font-family:inherit; cursor:pointer; background:#fff; }
+.buy button.ov-btn { border:0; border-bottom:1px solid #ccc; padding:0 0 1px; background:none; }
 .buybox button.ov-btn { border:0; border-bottom:1px solid #ccc; padding:0 0 1px; }
 @media (max-width:640px) { .buybox button.ov-btn { border:1.5px solid #ddd; padding:13px 0; } }
+.v3-btn.ov-out, .buybox button.ov-out, .buy button.ov-out { color:#767070; background:#efecea; border-color:#ddd6d4; cursor:default; }
+.buy button.ov-out, .buybox button.ov-out { border:0; border-radius:999px; padding:4px 12px; }
+@media (max-width:640px) { .buybox button.ov-out { border:1.5px solid #ddd6d4; padding:13px 0; } }
+.v3-btn.ov-out:hover { transform:none; box-shadow:none; }
 .ov-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
 .ov-go { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:50px; padding:0 26px; border:0; border-radius:999px; background:#e02a22; color:#fff;
   font:inherit; font-weight:800; font-size:16px; text-decoration:none; white-space:nowrap; cursor:pointer; }
@@ -432,6 +437,8 @@ button.ov-btn { font-family:inherit; cursor:pointer; background:#fff; }
 .ov-vars { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
 .ov-vars button { min-height:44px; padding:0 14px; border:2px solid var(--pink); border-radius:12px; background:#fff; font:inherit; font-weight:400; color:inherit; cursor:pointer; }
 .ov-vars [aria-pressed=true] { border-color:#e02a22; color:#c9211a; font-weight:800; }
+.ov-vars button:disabled { border-color:#ddd6d4; background:#efecea; color:#767070; cursor:default; }
+.ov-vars small { display:block; font-size:11px; }
 .ov-dlg .ov-go { width:100%; }
 /* 在商品燈箱（100）下面、頁面上面 */
 .ov-bar { position:fixed; z-index:55; left:0; right:0; bottom:0; display:flex; align-items:center; gap:14px; padding:10px 14px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:2px solid var(--pink); }

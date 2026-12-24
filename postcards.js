@@ -190,7 +190,7 @@
   function buySet() {
     pw.querySelector('.lb-foot h3').innerHTML = esc(SET.name) + '<i class="tag setc">' + SET.members.length + ' 張</i>';
     pw.querySelector('.lb-foot small').textContent = '5 張・10 × 15 cm';
-    pw.querySelector('.buybox').innerHTML = CK.buyBox(SET.name, SET.price, { findName: SET.f });
+    pw.querySelector('.buybox').innerHTML = CK.buyBox(SET.name, SET.price, { findName: SET.f, ov: 'fgoset', img: cover.s });
   }
   function zoom(i) {
     at = i;
@@ -224,7 +224,7 @@
     if (c && inSet(c)) return buySet();                 // 組合裡的那幾張不單賣：放大看的時候購買區還是整組
     pw.querySelector('.lb-foot small').textContent = c && c.x ? (c.x.note || '') : '單張 NT$44・10 × 15 cm';
     pw.querySelector('.buybox').innerHTML = c && c.x ? CK.buyBox(c.name, c.x.price)
-      : CK.buyBox(O.buyName, prod.price, { from: !c, shopee: prod.shopee });
+      : CK.buyBox(O.buyName, prod.price, { from: !c, shopee: prod.shopee, ov: O.ov, ovv: c ? c.name : '', img: (c || list.filter(function (x) { return !inSet(x); })[0]).s });
   }
   function turn() {
     if (O.single || (list[at] && list[at].x && list[at].x.single)) return;   // 單面的點了不翻
@@ -259,6 +259,6 @@
   }
 
   // 原創牆最下面原本有一行「FGO 明信片組（5 張 NT$200）請到賣貨便看」：組合已經放進二創牆了，拿掉
-  window.CK_POSTCARDS = make(CARDS, { pre: 'p', buyName: '空罐原創明信片' });
-  window.CK_FANCARDS = make(FAN, { pre: 'a', single: true, buyName: '空罐二創明信片', set: FGO_SET });
+  window.CK_POSTCARDS = make(CARDS, { pre: 'p', ov: 'post', buyName: '空罐原創明信片' });
+  window.CK_FANCARDS = make(FAN, { pre: 'a', ov: 'fan', single: true, buyName: '空罐二創明信片', set: FGO_SET });
 })();

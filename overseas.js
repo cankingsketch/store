@@ -8,21 +8,40 @@
   var FORM = 'https://forms.gle/o2wVLt5KcqxdsSKd6';
   var OFF = !LIVE && /^(www\.)?cankingstore\.com$/.test(location.hostname);
 
-  // 有賣海外的商品＝海外訂購表單上的品項（2026-12-24 對過）。不在這裡的商品就沒有「海外購買」按鈕。
-  // w＝重量（公克，海外訂單試算表；標「估」的是照頁數推的）、v＝裝箱體積（cm³，全部是暫估，要量過箱子再改）、o＝要選的款式、p＝網頁上沒寫價格的才要填
+  // 有賣海外的商品（2026-12-24 他要全部放上）。沒放的：絕版品；小燈箱（郵局禁寄磁鐵與鋰電池，問過 0800-700-365 可以寄再加回 lightbox: { w: 18, v: 60, k: 'G027' }）
+  // w＝重量（公克；「估」的等助手量完再換）、v＝裝箱體積（cm³，全部是暫估）、k＝庫存編號、o＝要選的款式 [名稱, 庫存編號]、
+  // p＝網頁上沒寫價格的才要填、n＝不在海外訂購表單上（付款沒接好以前，正式網域不放按鈕）、f＝有自己的表單
   var ITEMS = {
-    anim1: { w: 135, v: 430 }, anim2: { w: 135, v: 430 },
-    blind1: { w: 60, v: 350, o: ['單抽'] }, blind2: { w: 75, v: 350, o: ['單抽'] },
-    album: { w: 225, v: 960 }, socks: { w: 55, v: 400 }, bag: { w: 158, v: 4320 }, charm: { w: 20, v: 60 },
-    coaster: { w: 106, v: 200 }, omamori: { w: 13, v: 40 }, badge: { w: 11, v: 40 }, lightbox: { w: 18, v: 60 },
-    mousepad: { w: 118, v: 500 }, doll: { w: 225, v: 2600 },
-    stamp: { w: 35, v: 150, o: ['好會畫畫', '100分', '算你厲害', '你是天才', '神'] },
-    stand: { w: 111, v: 400, o: ['春裝', '秋裝'] },
-    movie: { w: 30, v: 170 }, label: { w: 5, v: 20 },
-    vol6: { w: 257, v: 500, p: 440 },
-    vol5: { w: 185, v: 380, p: 330 }, vol4: { w: 220, v: 450, p: 440 }, vol3: { w: 185, v: 400, p: 330 },   // 估
-    vol2: { w: 165, v: 350, p: 330 }, fgo1: { w: 165, v: 350, p: 330 }                                       // 估
+    anim1: { w: 135, v: 430, k: 'G001' }, anim2: { w: 135, v: 430, k: 'G002' },
+    blind1: { w: 60, v: 350, o: [['單抽', 'G003']] }, blind2: { w: 75, v: 350, o: [['單抽', 'G004']] },
+    album: { w: 225, v: 960, k: 'G024' }, socks: { w: 55, v: 400, k: 'G020' }, bag: { w: 158, v: 4320, k: 'G025' }, charm: { w: 20, v: 60, k: 'G006' },
+    coaster: { w: 106, v: 200, k: 'G028' }, omamori: { w: 13, v: 40, k: 'G030' }, badge: { w: 11, v: 40, k: 'G029' },
+    mousepad: { w: 118, v: 500, k: 'G026' }, doll: { w: 225, v: 2600, k: 'G010' },
+    stamp: { w: 35, v: 150, o: [['好會畫畫', 'G007'], ['100分', 'G008'], ['算你厲害', 'G032'], ['你是天才', 'G033'], ['神', 'G031']] },
+    stand: { w: 111, v: 400, o: [['春裝', 'G012'], ['夏裝', 'G013'], ['秋裝', 'G014'], ['冬裝', 'G015']] },
+    movie: { w: 30, v: 170, k: 'G023' }, label: { w: 5, v: 20, k: 'G021' },
+    vol6: { w: 257, v: 500, p: 440, k: 'B6' },
+    vol5: { w: 185, v: 380, p: 330, k: 'B5' }, vol4: { w: 220, v: 450, p: 440, k: 'B4' }, vol3: { w: 185, v: 400, p: 330, k: 'B3' },   // 估
+    vol2: { w: 165, v: 350, p: 330, k: 'B2' }, fgo1: { w: 165, v: 350, p: 330, k: 'B1' },                                          // 估
+    // 以下 2026-12-24 新加，重量全部是估的
+    memo: { w: 40, v: 60, k: 'G009', n: 1 }, couplet: { w: 30, v: 120, k: 'G018', n: 1 }, doufang: { w: 25, v: 60, k: 'G017', n: 1 },
+    faces: { w: 8, v: 20, k: 'SL01', n: 1 }, walk: { w: 8, v: 20, k: 'SL02', n: 1 },
+    sticker: { w: 4, v: 10, n: 1, o: [['最喜歡工作', 'SS11'], ['請你吃雞腿', 'SS10'], ['飯糰', 'SS05'], ['早餐', 'SS06'], ['不會畫畫', 'SS09'], ['好會畫畫', 'SS07'], ['破防了', 'SS01'], ['拉麵是健康食品', 'SS04'], ['被迫工作中', 'SS02'], ['今天不加班', 'SS03'], ['明天再減肥', 'SS08']] },
+    post: { w: 5, v: 8, n: 1, o: [['手繪女僕', 'P001'], ['手繪二姊', 'P002'], ['封面女僕', 'P003'], ['睡覺罐妹', 'P004'], ['吃冰棒', 'P005'], ['吃西瓜', 'P006'], ['大姊吃拉麵', 'P007'], ['大哥吃拉麵', 'P008'], ['南瓜', 'P009'], ['水手服', 'P010'], ['動畫機', 'P011'], ['情人節', 'P012'], ['捧花', 'P013'], ['馬尾女孩', 'P014'], ['橘子蘇打', 'P015'], ['龍年', 'P016'], ['盔甲', 'P017'], ['騎機車', 'P018'], ['黃花', 'P019'], ['黑絲OL', 'P020'], ['小魔女', 'P021'], ['月餅罐罐', 'P022'], ['白花罐罐', 'P023'], ['街頭風罐罐', 'P024'], ['泳裝罐罐', 'P025'], ['草莓吐司', 'P026'], ['大姊沙發', 'P027'], ['封面泳裝', 'P028'], ['帝雉', 'P029'], ['破防拉麵', 'P031']] },
+    fan: { w: 5, v: 8, n: 1, o: [['小霞|寶可夢', 'A6'], ['莉佳|寶可夢', 'A7'], ['娜姿|寶可夢', 'A8'], ['戀雪|鬼滅之刃', 'A9'], ['林克|薩爾達傳說', 'A10'], ['露西|電馭叛客', 'A11'], ['D.VA|鬥陣特工', 'A12']] },
+    fgoset: { w: 28, v: 40, k: 'A1+A2+A3+A4+A5', n: 1 },
+    'tee-nowork': tee('T01'), 'tee-noot': tee('T02'), 'tee-ramen': tee('T03'), 'tee-pofang': tee('T04')
   };
+  function tee(k) { return { w: 230, v: 1500, f: 'https://forms.gle/zkzFUKQJnLB1xqSWA', o: ['S', 'M', 'L', 'XL', '2XL'].map(function (s, i) { return [s, k + '-' + (i + 1)]; }) }; }
+  // 沒貨的庫存編號（倉庫＋現場都沒有）：overseas_stock.py 從庫存總表抓來改這一行，不要手改
+  var OUT = ['G032', 'T02-5', 'T03-1', 'T04-1', 'T04-2', 'T04-5'];
+  function gone(k) { return k.split('+').some(function (c) { return OUT.indexOf(c) >= 0; }); }
+  // 這個商品（v＝某一款）是不是補貨中；有款式的要全部都沒貨才算
+  function out(id, v) {
+    var i = ITEMS[id];
+    if (!i.o) return gone(i.k);
+    return i.o.filter(function (x) { return !v || x[0] === v; }).every(function (x) { return gone(x[1]); });
+  }
   // 地區：[名稱, 首 0.5kg, 每續 0.5kg, 電話國碼]；沒寫運費的是順豐到付。郵局航空包裹費率（2026-12 對過官網）
   var TO = {
     HK: ['香港', 0, 0, '+852'], MO: ['澳門', 0, 0, '+853'], CN: ['中國', 0, 0, '+86'],
@@ -43,7 +62,7 @@
     try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     d = d || {};
     st.to = TO[d.to] ? d.to : '';
-    st.cart = (st.to && Array.isArray(d.cart) ? d.cart : []).filter(function (x) { return x && ITEMS[x.id] && x.q > 0 && x.p > 0; });
+    st.cart = (st.to && Array.isArray(d.cart) ? d.cart : []).filter(function (x) { return x && ITEMS[x.id] && x.q > 0 && x.p > 0 && !out(x.id, x.v); });
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} paint(); }
   function sf() { return !!st.to && !TO[st.to][1]; }
@@ -65,24 +84,26 @@
   function options() { return Object.keys(TO).map(function (k) { return '<option value="' + k + '"' + (k === st.to ? ' selected' : '') + '>' + TO[k][0] + '</option>'; }).join(''); }
 
   // ---------- 商品的「海外購買」按鈕 ----------
-  // it：{ id, n, p, img }；cls＝按鈕樣式。沒賣海外的商品回傳空字串
+  // it：{ id, n, p, img, v＝已經選好的款式 }；cls＝按鈕樣式。沒賣海外的商品回傳空字串
   function btn(it, cls) {
     var i = ITEMS[it.id], p = (i && i.p) || it.p;
     if (!i || !p) return '';
-    if (OFF) return '<a class="' + cls + '" href="' + FORM + '" target="_blank" rel="noopener">海外購買</a>';
-    return '<button type="button" class="' + cls + ' ov-btn" data-ov="' + esc(JSON.stringify({ id: it.id, n: it.n, p: p, img: it.img || '' })) + '">海外購買</button>';
+    if (OFF) return i.n ? '' : '<a class="' + cls + '" href="' + (i.f || FORM) + '" target="_blank" rel="noopener">' + (i.f ? '海外預購' : '海外購買') + '</a>';
+    if (out(it.id, it.v)) return '<button type="button" class="' + cls + ' ov-btn ov-out" disabled>海外購買　補貨中</button>';
+    return '<button type="button" class="' + cls + ' ov-btn" data-ov="' + esc(JSON.stringify({ id: it.id, n: it.n, p: p, img: it.img || '', v: it.v || '' })) + '">海外購買</button>';
   }
 
   // ---------- 選地區、款式、數量 ----------
   var dlg, cur;
   function step(q) { return '<span class="ov-step"><button type="button" data-q="-1" aria-label="減少">−</button><output>' + q + '</output><button type="button" data-q="1" aria-label="增加">＋</button></span>'; }
   function openDlg(it) {
-    var o = ITEMS[it.id].o || [];
-    cur = { it: it, v: o[0] || '', q: 1 };
+    var o = it.v ? [] : ITEMS[it.id].o || [], ok = o.filter(function (x) { return !gone(x[1]); });
+    cur = { it: it, v: it.v || (ok.length ? ok[0][0] : ''), q: 1 };
     dlg.innerHTML = '<button type="button" class="ov-x" aria-label="關閉">✕</button>' +
-      '<div class="ov-hd">' + (it.img ? '<img src="' + esc(it.img) + '" alt="">' : '') + '<div><b>' + esc(it.n) + '</b>' + nt(it.p) + '</div></div>' +
+      '<div class="ov-hd">' + (it.img ? '<img src="' + esc(it.img) + '" alt="">' : '') + '<div><b>' + esc(it.n) + (it.v ? '　' + esc(it.v) : '') + '</b>' + nt(it.p) + '</div></div>' +
       (st.to ? '' : '<label class="ov-f">寄到哪裡？<select class="ov-to"><option value="" disabled selected>請選擇</option>' + options() + '</select></label>') +
-      (o.length > 1 ? '<div class="ov-f">款式<div class="ov-vars">' + o.map(function (x, k) { return '<button type="button" data-v="' + esc(x) + '" aria-pressed="' + (k === 0) + '">' + esc(x) + '</button>'; }).join('') + '</div></div>' : '') +
+      (o.length > 8 ? '<label class="ov-f">款式<select class="ov-v">' + o.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (gone(x[1]) ? ' disabled' : x[0] === cur.v ? ' selected' : '') + '>' + esc(x[0]) + (gone(x[1]) ? '（補貨中）' : '') + '</option>'; }).join('') + '</select></label>'
+        : o.length > 1 ? '<div class="ov-f">款式<div class="ov-vars">' + o.map(function (x) { return '<button type="button" data-v="' + esc(x[0]) + '" aria-pressed="' + (x[0] === cur.v) + '"' + (gone(x[1]) ? ' disabled' : '') + '>' + esc(x[0]) + (gone(x[1]) ? '<small>補貨中</small>' : '') + '</button>'; }).join('') + '</div></div>' : '') +
       '<div class="ov-row ov-f"><span>數量</span>' + step(1) + '</div>' +
       '<button type="button" class="ov-go"' + (st.to ? '' : ' disabled') + '>加入海外購物車</button>';
     dlg.showModal();
@@ -121,6 +142,7 @@
     document.body.appendChild(dlg);
     dlg.addEventListener('click', dlgClick);
     dlg.addEventListener('change', function (e) {
+      if (e.target.classList.contains('ov-v')) cur.v = e.target.value;
       if (!e.target.classList.contains('ov-to')) return;
       st.to = e.target.value; save(); dlg.querySelector('.ov-go').disabled = false;
     });

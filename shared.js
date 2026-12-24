@@ -111,8 +111,8 @@
     return '<a class="main" href="' + MYSHIP + '" target="_blank" rel="noopener">賣貨便下單' + (price ? '　' + priceText(price, opt.from) : '') + '</a>' +
       (opt.noShopee ? '' : '<a class="sub" href="' + (opt.shopee || SHOPEE) + '" target="_blank" rel="noopener">蝦皮商品頁</a>') +
       // 海外購買（overseas.js）：ov＝商品 id，不在海外清單裡的不會有按鈕
-      (opt.ov && window.CK_OV ? window.CK_OV.btn({ id: opt.ov, n: name, p: price, img: opt.img }, 'sub') : '') +
-      // 其他連結（T 恤：海外預購表單、T 恤頁）
+      (opt.ov && window.CK_OV ? window.CK_OV.btn({ id: opt.ov, n: name, p: price, img: opt.img, v: opt.ovv }, 'sub') : '') +
+      // 其他連結（嵌不進來的影片）
       (opt.links || []).map(function (l) { return '<a class="sub" href="' + l.href + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('') +
       '<small>' + (price && !opt.noShopee ? '蝦皮含平台手續費，價格可能比賣貨便貴一些<br>' : '') + '賣貨便所有商品在同一頁，進去後找「' + esc(opt.findName || name) + '」</small>';
   }
@@ -174,7 +174,7 @@
     lb.querySelector('small').textContent = s.sheetView ? s.note : s.note + (s.paper ? '' : '・防水貼紙') + (t ? '・' + t.name + '內容物，不單賣' : '');
     // 單張貼紙：畫面上寫「防水貼紙」，統計記成「貼紙・名稱」（原本每一張都記成「防水貼紙」，看不出是哪張，2026-10-04 改）
     lb.querySelector('.buybox').innerHTML = buyBox(t ? t.name : '防水貼紙', t ? t.price : s.price, t
-      ? { img: setThumb(t), ov: t.id } : { trackLabel: '貼紙・' + s.name });
+      ? { img: setThumb(t), ov: t.id } : { trackLabel: '貼紙・' + s.name, ov: 'sticker', ovv: s.name, img: 'assets/' + (s.thumbId || s.id) + '-thumb.webp' });
     // 提示只留撕／翻這種不講不會發現的操作，一句話（照ちいかわマーケット的做法，說明越少越好）
     lb.querySelector('.lb-hint').textContent = s.sheetView ? '按住一枚往內拖，可以撕起來' : s.stack ? '往左上拖，可以翻開票根'
       : s.paper ? '' : '按住邊緣往內拖，可以撕起來';

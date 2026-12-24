@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T恤｜空罐王的商店</title>
-<link rel="stylesheet" href="shared.css?v=b03b487c">
+<link rel="stylesheet" href="shared.css?v=417a6cbc">
 <style>
   /* T 恤頁樣品（第三版）：照正式站 T 恤頁原本的編排（他喜歡原本的版面），只用原本頁面上的圖，
      但原本每件的圖由上往下一張一張排、整頁很長（桌機約 6700px）。
@@ -61,9 +61,9 @@
 <body>
 <div id="app"></div>
 <script src="stickers.js?v=be42796b"></script>
-<script src="overseas.js?v=79491382"></script>
-<script src="shared.js?v=6e7085a3"></script>
-<script src="tees-data.js?v=8cfe961e"></script>
+<script src="overseas.js?v=7c1d507a"></script>
+<script src="shared.js?v=3e350783"></script>
+<script src="tees-data.js?v=dfa94c96"></script>
 <script>
 (function () {
   var INFO = window.CK_TEE_INFO, MYSHIP = 'https://myship.7-11.com.tw/general/detail/GM2308212736960';
@@ -82,7 +82,7 @@
     var imgs = [t.img].concat(t.more), rest = imgs.slice(1);
     return '<section class="ts" id="' + t.id + '"><div class="ts-head"><h2>' + CK.esc(t.name) + '</h2>' +
       '<div class="buy"><a class="main" href="' + MYSHIP + '" target="_blank" rel="noopener">711賣貨便</a>' +
-      '<a class="sub" href="' + INFO.FORM + '" target="_blank" rel="noopener">海外預購</a></div></div>' +
+      CK_OV.btn({ id: t.id, n: t.name, p: t.price, img: t.img.replace(/-l\.webp$/, '-s.webp') }, 'sub') + '</div></div>' +
       '<div class="ts-body"><a class="main" data-prod="' + t.id + '" data-at="0"><img src="' + imgs[0] + '" alt="' + CK.esc(t.name) + '"></a>' +
       '<div class="side"><div class="info"><div class="row1"><i class="dot" style="background:' + t.hex + '"></i>' + CK.esc(t.color) +
       '・空罐系列 ' + t.series + '<span class="pre">預購</span><span class="pr">' + CK.priceText(t.price) + '</span></div>' +
