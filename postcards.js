@@ -26,8 +26,6 @@
     [7, '莉佳|寶可夢'], [8, '娜姿|寶可夢'], [9, '戀雪|鬼滅之刃'], [10, '林克|薩爾達傳說'], [11, '露西|電馭叛客'], [12, 'D.VA|鬥陣特工']
   ];
 
-  // 賣貨便「空罐原創明信片」沒有的款（2026-10-04 對過；有上架了就從這裡拿掉）
-  var NOT_ON_MYSHIP = ['月餅罐罐', '白花罐罐', '街頭風罐罐', '泳裝罐罐', '草莓吐司', '大姊沙發', '封面泳裝', '帝雉', '破防拉麵'];
   // 二創裡 FGO 這 5 張：賣貨便是包成「FGO明信片組|共5張」（他說價格是 NT$160，賣貨便上原本寫 200），沒有單張
   var FGO = ['靜謐', '凜', '雙貞德', '虞美人', '黑貞'];
   // FGO 組合（2026-10-05 他要的）：實品是 5 張裝在一個透明塑膠套裡、正面貼我們的貼紙（NAS 明信片/FGO用貼紙.psd 的紫色那塊，
@@ -192,7 +190,7 @@
   function buySet() {
     pw.querySelector('.lb-foot h3').innerHTML = esc(SET.name) + '<i class="tag setc">' + SET.members.length + ' 張</i>';
     pw.querySelector('.lb-foot small').textContent = '5 張・10 × 15 cm';
-    pw.querySelector('.buybox').innerHTML = CK.buyBox(SET.name, SET.price, { findName: SET.f, wish: { n: SET.name, f: SET.f, p: SET.price, img: cover.s } });
+    pw.querySelector('.buybox').innerHTML = CK.buyBox(SET.name, SET.price, { findName: SET.f });
   }
   function zoom(i) {
     at = i;
@@ -222,15 +220,11 @@
     pw.querySelector('.pw-cap b').textContent = c.name;
     buy(c);
   }
-  // 購買區：放大某一張時「加到想買清單」記的是那一張
   function buy(c) {
     if (c && inSet(c)) return buySet();                 // 組合裡的那幾張不單賣：放大看的時候購買區還是整組
-    var w = !c ? null : FGO.indexOf(c.name) >= 0 ? { n: 'FGO明信片組', f: 'FGO明信片組|共5張', p: FGO_SET.price, img: c.s }
-      : { v: c.name, sp: c.name, img: c.s, na: O.pre === 'p' && NOT_ON_MYSHIP.indexOf(c.name) >= 0 };
-    if (c && c.x) w = { img: c.s };                          // 春聯：自己是一樣商品
     pw.querySelector('.lb-foot small').textContent = c && c.x ? (c.x.note || '') : '單張 NT$44・10 × 15 cm';
-    pw.querySelector('.buybox').innerHTML = c && c.x ? CK.buyBox(c.name, c.x.price, { wish: w })
-      : CK.buyBox(O.buyName, prod.price, { from: !c, shopee: prod.shopee, wish: w });
+    pw.querySelector('.buybox').innerHTML = c && c.x ? CK.buyBox(c.name, c.x.price)
+      : CK.buyBox(O.buyName, prod.price, { from: !c, shopee: prod.shopee });
   }
   function turn() {
     if (O.single || (list[at] && list[at].x && list[at].x.single)) return;   // 單面的點了不翻

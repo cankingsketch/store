@@ -6,7 +6,7 @@
 <title>周邊｜空罐王的商店</title>
 <!-- 卡冊 3D 用到 three.js 官方附的 RoundedBoxGeometry，它 import 'three'：指到跟其他 3D 模組同一份 -->
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
-<link rel="stylesheet" href="shared.css?v=8bb3fd58">
+<link rel="stylesheet" href="shared.css?v=b03b487c">
 <link rel="stylesheet" href="shop-v3.css?v=305622a9">
 <style>
   /* 周邊頁樣品：保留現在網站的紅色風格，只改排版。
@@ -227,11 +227,12 @@
 <body>
 <div id="app"></div>
 <script src="stickers.js?v=be42796b"></script>
-<script src="shared.js?v=b55e66d5"></script>
-<script src="shop-v3.js?v=9a7eb29c"></script>
+<script src="overseas.js?v=79491382"></script>
+<script src="shared.js?v=6e7085a3"></script>
+<script src="shop-v3.js?v=1929736d"></script>
 <script src="tees-data.js?v=8cfe961e"></script>
-<script src="books-data.js?v=cfe048a8"></script>
-<script src="postcards.js?v=a33ba089"></script>
+<script src="books-data.js?v=78570cc2"></script>
+<script src="postcards.js?v=4803abfb"></script>
 <script>
 (function () {
   // 商品資料在 data/products.json（後台 admin.html 讀寫的就是這份）；這裡只負責畫出來。
@@ -485,7 +486,7 @@
           }).join('') + '</div></div></div>' +
         '<div class="alb-ph" hidden><img class="big" alt=""><div class="thumbs">' + ALB_PH.map(function (src, i) { return '<img src="' + src + '" data-i="' + i + '" alt="">'; }).join('') + '</div></div>' +
         '<div class="alb-foot"><div><h3>明信片卡冊</h3><small>15 × 17 cm・厚 3 cm・25 頁，正反面各一張，共 50 張</small></div>' +
-          '<div class="buybox">' + CK.buyBox(ALBUM.name, ALBUM.price, { shopee: ALBUM.shopee, noShopee: ALBUM.noShopee, findName: ALBUM.findName, img: ALBUM.img ? ALBUM.img.replace(/-l\.webp$/, '-s.webp') : '' }) + '</div></div></div>';
+          '<div class="buybox">' + CK.buyBox(ALBUM.name, ALBUM.price, { shopee: ALBUM.shopee, noShopee: ALBUM.noShopee, findName: ALBUM.findName, ov: ALBUM.id, img: ALBUM.img ? ALBUM.img.replace(/-l\.webp$/, '-s.webp') : '' }) + '</div></div></div>';
       document.body.appendChild(alb);
       import(CK_MOD('album3d.js')).then(function (m) {
         albView = m.create();

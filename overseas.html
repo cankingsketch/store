@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海外購物車｜空罐王的商店</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="shared.css?v=b03b487c">
+<link rel="stylesheet" href="shop-v3.css?v=305622a9">
+<style>
+  /* 海外購物車：購物車 → 收件資料 → 付款 → 完成，同一頁用網址的 # 切換 */
+  .oc { max-width:560px; margin:0 auto; padding:0 12px 40px; min-height:56vh; }
+  .oc-h { position:relative; text-align:center; margin-bottom:18px; }
+  .oc-h h1 { margin:0; font-size:24px; font-weight:900; line-height:44px; }
+  .oc-back { position:absolute; left:0; top:0; width:44px; height:44px; border:0; border-radius:50%; background:#fff; color:var(--ink); font-size:26px; line-height:42px; text-align:center;
+    text-decoration:none; box-shadow:0 1px 4px rgba(150,40,30,.2); }
+  .oc-box { background:#fff; border:1.5px solid #f1cfca; border-radius:20px; box-shadow:0 3px 12px rgba(190,60,50,.12); padding:16px; margin-bottom:14px; }
+  .oc-li { display:grid; grid-template-columns:72px minmax(0,1fr); gap:12px; padding:12px 0; border-bottom:1px solid #f1dcd8; }
+  .oc-li:first-child { padding-top:0; } .oc-li:last-child { border:0; padding-bottom:0; }
+  .oc-li img { width:72px; height:72px; object-fit:cover; border-radius:10px; background:var(--paper); }
+  .oc-li b { display:block; line-height:1.4; } .oc-li small { color:#767070; font-size:13px; }
+  .oc-sum .ov-row { padding:5px 0; }
+  .oc-sum select { border:0; background:#fff1ee; border-radius:10px; height:44px; padding:0 8px; font:inherit; font-weight:700; color:inherit; }
+  .oc-sum .tot { border-top:1px solid #f1dcd8; margin-top:8px; padding-top:12px; font-weight:900; font-size:20px; }
+  .oc .in { display:block; margin-bottom:14px; font-weight:700; font-size:15px; }
+  .oc .in input { display:block; box-sizing:border-box; width:100%; height:48px; margin-top:5px; border:1.5px solid #e3cbc6; border-radius:12px; padding:0 13px; font:inherit; font-size:16px; font-weight:400; background:#fff; color:inherit; }
+  .oc .seg { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; }
+  .oc .seg button { min-height:48px; border:2px solid var(--pink); border-radius:12px; background:#fff; font:inherit; font-weight:700; color:inherit; cursor:pointer; }
+  .oc .seg [aria-pressed=true] { border-color:#e02a22; color:#c9211a; background:#fff1ee; }
+  .oc .pp { display:block; width:100%; height:54px; border:0; border-radius:999px; background:#ffc439; color:#142c5c; font:inherit; font-weight:900; font-size:19px; margin-bottom:10px; cursor:pointer; }
+  .oc .pp.c { background:#2c2e2f; color:#fff; font-size:16px; } .oc .pp.a { background:#fff; color:#1261c4; border:2px solid #1261c4; font-size:16px; }
+  .oc-to { line-height:1.7; } .oc-note { text-align:center; font-size:14px; color:#767070; }
+  .oc-end { text-align:center; } .oc-end img { height:170px; } .oc-end p { margin:4px 0 18px; }
+</style>
+<meta name="description" content="空罐王商店的海外購物車。">
+<link rel="canonical" href="https://cankingstore.com/overseas">
+<meta property="og:site_name" content="空罐王的商店">
+<meta property="og:title" content="海外購物車">
+<meta property="og:description" content="空罐王商店的海外購物車。">
+<meta property="og:url" content="https://cankingstore.com/overseas">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cankingstore.com/images/og_share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="app" data-ov-page></div>
+<script src="stickers.js?v=be42796b"></script>
+<script src="overseas.js?v=79491382"></script>
+<script src="shared.js?v=6e7085a3"></script>
+<script src="shop-v3.js?v=1929736d"></script>
+<script>
+(function () {
+  var O = window.CK_OV, nt = O.nt, esc = O.esc;
+  if (O.OFF) return location.replace(O.FORM);          // 正式網域、付款還沒接好：照舊去填表單
+  CK_SHOP.page('', ['<section class="band v3 b-dots"><div class="oc" id="oc"></div></section>']);
+  var bar = document.createElement('div'); bar.className = 'ov-bar'; document.body.appendChild(bar);
+  var box = document.getElementById('oc');
+  // 收件資料只放在這一頁的記憶體裡，不存進瀏覽器
+  var form = {}, locker = true, paid = null;
+  var PREV = { delivery: ['cart', '海外購物車'], pay: ['delivery', '收件資料'] };
+  function lock() { return O.st.to === 'HK' && locker; }
+  function head(t, v) {
+    var p = PREV[v];
+    return '<div class="oc-h">' + (v === 'done' ? '' : '<a class="oc-back" href="' + (p ? '#' + p[0] : 'goods.html') + '" aria-label="' + (p ? '回' + p[1] : '回周邊') + '">‹</a>') + '<h1>' + t + '</h1></div>';
+  }
+  function row(a, b, c) { return '<div class="ov-row"><span>' + a + '</span>' + (b || '') + '<span>' + c + '</span></div>'; }
+  function sum(c, pick) {
+    return '<div class="oc-box oc-sum">' + row('商品', '', nt(c.sum)) +
+      row('運費', pick ? '<select id="oc-to" aria-label="寄送地區">' + O.options() + '</select>' : '<span>' + O.TO[O.st.to][0] + '</span>', O.sf() ? '順豐到付' : nt(c.fee)) +
+      '<div class="ov-row tot"><span>總計</span><span>' + nt(c.total) + '</span></div></div>';
+  }
+  function input(k, label, type, ac, more) {
+    return '<label class="in">' + label + '<input name="' + k + '" type="' + type + '" autocomplete="' + ac + '" value="' + esc(form[k] || '') + '" required maxlength="200"' + (more || '') + '></label>';
+  }
+  var V = {
+    cart: function (c) {
+      if (!c.n) return head('海外購物車', 'cart') + '<div class="oc-box oc-end"><p>購物車是空的</p><a class="ov-go" href="goods.html">去逛逛</a></div>';
+      return head('海外購物車', 'cart') + '<div class="oc-box">' + O.st.cart.map(function (x, i) {
+        return '<div class="oc-li"><img src="' + esc(x.img) + '" alt=""><div><b>' + esc(x.n) + '</b>' + (x.v ? '<small>' + esc(x.v) + '</small>' : '') +
+          '<div class="ov-row"><span>' + nt(x.p * x.q) + '</span><span class="ov-step"><button type="button" data-d="-1" data-i="' + i + '" aria-label="減少">−</button><output>' + x.q +
+          '</output><button type="button" data-d="1" data-i="' + i + '" aria-label="增加">＋</button></span></div></div></div>';
+      }).join('') + '</div>' + sum(c, true);
+    },
+    delivery: function () {
+      var to = O.st.to;
+      return head('收件資料', 'delivery') + '<form class="oc-box" id="oc-form">' +
+        (to === 'HK' ? '<div class="seg"><button type="button" data-lock="1" aria-pressed="' + locker + '">順豐自助櫃</button><button type="button" data-lock="" aria-pressed="' + !locker + '">送到地址</button></div>' : '') +
+        input('name', '姓名', 'text', 'name') + input('email', 'Email', 'email', 'email') + input('tel', '電話', 'tel', 'tel', ' placeholder="' + O.TO[to][3] + '"') +
+        (lock() ? input('code', '自助櫃代碼', 'text', 'off', ' placeholder="H852"') : input('addr', '地址', 'text', 'street-address') + (to === 'HK' || to === 'MO' ? '' : input('zip', '郵遞區號', 'text', 'postal-code'))) +
+        '</form>';
+    },
+    pay: function (c) {
+      return head('付款', 'pay') + '<div class="oc-box oc-to"><b>' + esc(form.name) + '</b><br>' + O.TO[O.st.to][0] + '　' + esc(lock() ? '自助櫃 ' + form.code : form.addr + (form.zip && O.st.to !== 'HK' && O.st.to !== 'MO' ? '　' + form.zip : '')) + '</div>' + sum(c) +
+        '<button type="button" class="pp" data-pay="p">PayPal</button><button type="button" class="pp c" data-pay="c">信用卡</button>' +
+        (O.sf() ? '<button type="button" class="pp a" data-pay="a">支付寶</button>' : '') + '<p class="oc-note">預覽版，不會扣款</p>';
+    },
+    done: function () {
+      return head('訂單完成', 'done') + '<div class="oc-box oc-end"><img src="img/shop-can.webp" alt=""><p><b>' + nt(paid) + '</b><br>預覽版，沒有真的下單</p><a class="ov-go" href="goods.html">繼續逛</a></div>';
+    }
+  };
+  function ready() { return !!(form.name && form.email && form.tel && (lock() ? form.code : form.addr && (/^(HK|MO)$/.test(O.st.to) || form.zip))); }
+  function draw() {
+    var c = O.calc(), v = location.hash.slice(1);
+    if (!V[v]) v = 'cart';
+    if (v === 'done' && paid === null || (v === 'delivery' || v === 'pay') && !c.n) v = 'cart';
+    if (v === 'pay' && !ready()) v = 'delivery';
+    box.innerHTML = V[v](c);
+    var next = v === 'cart' ? '結帳' : v === 'delivery' ? '付款' : '';
+    bar.hidden = !next || !c.n;
+    document.documentElement.classList.toggle('ov-has', !bar.hidden);
+    bar.innerHTML = bar.hidden ? '' : '<div><b>' + nt(c.total) + '</b><small>' + (O.sf() ? '運費 順豐到付' : '含運費 ' + nt(c.fee)) + '</small></div>' +
+      (v === 'cart' ? '<a class="ov-go" href="#delivery">結帳</a>' : '<button type="submit" form="oc-form" class="ov-go">付款</button>');
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-d')) {
+      var x = O.st.cart[+b.getAttribute('data-i')];
+      x.q = Math.min(O.MAX, x.q + +b.getAttribute('data-d'));
+      if (x.q < 1) O.st.cart.splice(+b.getAttribute('data-i'), 1);
+      O.save();
+    } else if (b.hasAttribute('data-lock')) { locker = !!b.getAttribute('data-lock'); draw(); }
+    else if (b.hasAttribute('data-pay')) { paid = O.calc().total; O.st.cart.length = 0; O.save(); form = {}; location.hash = 'done'; }
+  });
+  box.addEventListener('change', function (e) { if (e.target.id === 'oc-to') { O.st.to = e.target.value; O.save(); } });
+  box.addEventListener('input', function (e) { if (e.target.name) form[e.target.name] = e.target.value.trim(); });
+  box.addEventListener('submit', function (e) { e.preventDefault(); location.hash = 'pay'; });
+  window.addEventListener('hashchange', function () { draw(); window.scrollTo(0, 0); });
+  O.onChange(draw);
+  draw();
+})();
+</script>
+<script defer src="/track.js"></script>
+</body>
+</html>
